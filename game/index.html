@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKYWARD POST — island mail-run flying</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="scene-container" aria-label="Skyward Post 3D flight view"></div>
+
+<canvas id="cockpit-canvas" class="hidden" aria-hidden="true"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="mission-banner">
+    <div id="objective-text">Deliver the mail</div>
+    <div id="objective-sub"></div>
+  </div>
+  <div id="score-box">
+    <div id="mission-label">MISSION 1 · FIRST POST RUN</div>
+    <div id="score-value">SCORE 0</div>
+  </div>
+  <canvas id="compass-canvas" width="300" height="30"></canvas>
+  <div id="warn"></div>
+  <div id="popup"></div>
+  <div id="cluster">
+    <div class="cluster-row"><span class="cluster-label">ALT</span><span class="cluster-value" id="hud-alt">0 FT</span></div>
+    <div class="cluster-row"><span class="cluster-label">SPD</span><span class="cluster-value" id="hud-spd">0 KT</span></div>
+    <div class="cluster-row"><span class="cluster-label">HDG</span><span class="cluster-value" id="hud-hdg">000°</span></div>
+    <div class="cluster-row"><span class="cluster-label">V/S</span><span class="cluster-value" id="hud-vs">0 FPM</span></div>
+  </div>
+  <canvas id="horizon-canvas" width="176" height="124"></canvas>
+  <div id="gauges">
+    <div class="gauge-row"><span class="gauge-label">FUEL</span><div class="gauge-track"><div class="gauge-fill" id="fuel-fill"></div></div><span class="gauge-text" id="fuel-text">100%</span></div>
+    <div class="gauge-row"><span class="gauge-label">HULL</span><div class="gauge-track"><div class="gauge-fill" id="dmg-fill"></div></div><span class="gauge-text" id="dmg-text">OK</span></div>
+    <div class="gauge-row"><span class="gauge-label">THR</span><div class="gauge-track"><div class="gauge-fill" id="thr-fill"></div></div><span class="gauge-text" id="thr-text">0%</span></div>
+  </div>
+  <div id="view-hint">W/S throttle · arrows steer · C camera · G gear · B brake · P pause · M mute</div>
+</div>
+
+<div id="title-screen" class="overlay">
+  <div class="panel title-panel">
+    <div class="title-kicker">KESTREL CAY AIR MAIL · EST. 1946</div>
+    <h1 class="game-title">SKYWARD POST</h1>
+    <p class="title-tag">Three islands. One little aeroplane. The mail must get through —
+    through rings, across the strait, and home through the storm.</p>
+    <button id="btn-fly" class="big-button" type="button">FLY THE MAIL</button>
+    <div class="controls-grid">
+      <span><b>W / S</b> throttle</span><span><b>↑ ↓ ← →</b> pitch &amp; roll</span>
+      <span><b>Q / E</b> rudder</span><span><b>C</b> chase / cockpit</span>
+      <span><b>G</b> landing gear</span><span><b>B</b> wheel brake</span>
+      <span><b>Mouse</b> drag to look · wheel = throttle</span><span><b>P</b> pause · <b>M</b> mute</span>
+    </div>
+    <p class="title-note">Mind your airspeed: too slow and she stalls, too fast and the airframe complains.
+    Land gently, gear down, on the runway. Sound starts on your first key or click.</p>
+  </div>
+</div>
+
+<div id="briefing-panel" class="overlay hidden">
+  <div class="panel">
+    <div class="title-kicker" id="brief-kicker">MISSION 1</div>
+    <h2 id="brief-title">First Post Run</h2>
+    <p id="brief-body"></p>
+    <button id="btn-launch" class="big-button" type="button">START ENGINES</button>
+  </div>
+</div>
+
+<div id="end-panel" class="overlay hidden">
+  <div class="panel">
+    <div class="title-kicker" id="end-kicker">MISSION COMPLETE</div>
+    <h2 id="end-title">Mail Delivered</h2>
+    <p id="end-body"></p>
+    <div class="end-buttons">
+      <button id="btn-primary" class="big-button" type="button">NEXT MISSION</button>
+      <button id="btn-retry" class="small-button" type="button">REFLY MISSION</button>
+      <button id="btn-title" class="small-button" type="button">TITLE SCREEN</button>
+    </div>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script src="./vendor/three.min.js"></script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
